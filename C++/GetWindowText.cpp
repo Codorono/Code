@@ -12,13 +12,13 @@
 
 //======================================================================================================================
 
-std::wstring Pw::GetWindowTextW(HWND hWnd, size_t zBufferSize)
+std::wstring Pw::GetWindowTextW(HWND hWnd, size_t zMaxSize)
 {
 	std::wstring strResult;
 
-	//get complete text
+	//get entire text
 
-	if (zBufferSize == SIZE_MAX)
+	if (zMaxSize == SIZE_MAX)
 	{
 		//allocate stack buffer
 
@@ -142,13 +142,13 @@ std::wstring Pw::GetWindowTextW(HWND hWnd, size_t zBufferSize)
 
 	//get partial text
 
-	else if (zBufferSize != 0)
+	else if (zMaxSize != 0)
 	{
 		//resize and overwrite
 
 		strResult.resize_and_overwrite
 		(
-			zBufferSize - 1,
+			zMaxSize - 1,
 			[&](wchar_t* pchString, size_t zStringSize)
 			{
 				::SetLastError(ERROR_SUCCESS);
